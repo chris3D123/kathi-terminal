@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import scrolledtext
-
+#slop code bro
 def display_help():
     terminal_output.insert(tk.END, "h  = help\n")
     terminal_output.insert(tk.END, "NF = new file\n")
