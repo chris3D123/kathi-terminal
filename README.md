@@ -8,9 +8,9 @@ The KATHI TERMINAL is virtual terminal that can run and create text files this v
      
       • A full revamp of the command read system and the core of the system  
       • Will be adding a new plugin system (only usable with CK modules) 
-      • more base commands  
+      • new base commands  
       • full revamp of the UI (maybe)  
-      • Fixed bootup
+      • Fixed boot up
     
 
 
@@ -34,6 +34,6 @@ Mascot artwork by CH0!F!SH
         
       • Ravens are really playful which expresses how this can be played with or tinkered with as a open source project   
       
-      • Raven are curious animals such as how this software can be explored or alter because of curiousity  
+      • Raven are curious animals such as how this software can be explored or alter because of curiosity  
         
     
