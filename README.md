@@ -4,7 +4,7 @@ The KATHI TERMINAL is virtual terminal that can run and create text files this v
 
 
 
-  **-Dec 25, 2026 Christmas Update**   
+  **-Dec 25, 2026 Christmas Update (slight delay of two days)**   
      
       • A full revamp of the command read system and the core of the system  
       • Will be adding a new plugin system (only usable with CK modules) 
