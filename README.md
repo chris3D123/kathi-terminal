@@ -1,4 +1,4 @@
-# KATHI terminal V2.1 - Christmas Update
+# KATHI terminal V0.9 - Christmas Update
 
 A plugin-based OSINT terminal. Pure Python, nothing to install.
 
@@ -6,8 +6,7 @@ A plugin-based OSINT terminal. Pure Python, nothing to install.
 python Terminal.py
 ```
 
-Needs Python 3.9 or newer (`KATHI.exe` does not need Python). Please support the creator:
-https://www.youtube.com/@CK_programming
+Needs Python 3.9 or newer (`KATHI.exe` does not need Python).
 
 To see what each file does, read `FILES.md`.
 For a plain list of every command, read `COMMANDS.txt`. After the first start, run
