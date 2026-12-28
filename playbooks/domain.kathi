@@ -1,0 +1,4 @@
+# Look up a domain without touching it:  cs run domain example.com
+nt dns {1}
+nt rdap {1}
+nt certs {1}

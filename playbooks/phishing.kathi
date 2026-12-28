@@ -1,0 +1,3 @@
+# Check a suspicious email:  fs import mail.eml, then cs run phishing mail.eml
+tk email {1}
+tk iocs {1}

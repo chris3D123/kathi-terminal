@@ -1,0 +1,410 @@
+==============================================================================
+                     KATHI 2.1  -  WHAT EVERY COMMAND DOES
+==============================================================================
+
+HOW TO READ THIS
+
+    <something>     replace it with your own value (don't type the < >)
+    [something]     optional, you can leave it out
+    a|b|c           pick one of these
+    [ONLINE]        asks an outside service on the internet about your target
+    [CONTACTS SITE] connects to the site itself, which can see your IP address
+    [SAVED]         the result is saved to your case, if one is open
+
+    Commands with no mark stay on your computer.
+
+SECTIONS
+
+    1.  Handy tricks
+    2.  pd    help and plugins
+    3.  cs    controlling KATHI
+    4.  ol    web links
+    5.  si    information about your system
+    6.  fs    your files
+    7.  case  investigations
+    8.  nt    looking things up online
+    9.  tk    tools that work offline
+
+
+==============================================================================
+1.  HANDY TRICKS
+==============================================================================
+
+    Save a result      Add "> name.txt" to the end of a command:
+                           si list available info > lookups.txt
+                       Does not work with: case note, fs write, fs append,
+                       tk defang, tk refang, tk encode, tk decode, cs key,
+                       cs alias, cs snow.
+
+    Names with spaces  Put quotes around them:  fs cat "my notes.txt"
+
+    Arrow up           Brings back earlier commands.
+
+    Tab                Finishes a command or file name (Linux and macOS only).
+
+    Ctrl+C             Stops what is running.
+
+    Starting options   These go after the program name, not inside KATHI.
+                       The program is "kathi" on Mint, "KATHI.exe" on Windows,
+                       or "python Terminal.py" from the source code.
+
+                       -c "command"    run a command and exit (can repeat)
+                       --no-banner     start without the welcome picture
+                       --home FOLDER   keep your KATHI data somewhere else
+                       --version       show the version number
+
+
+==============================================================================
+2.  pd  -  HELP AND PLUGINS
+==============================================================================
+
+pd help [group or command]
+    Shows the groups of commands, or help for one of them.
+    Example:  pd help nt
+
+pd help advanced
+    Lists every command, including ones added by your own plugins.
+    Example:  pd help advanced
+
+pd version info            (short: pd version)
+    Shows the version number and what is new.
+    Example:  pd version info
+
+pd plugins
+    Lists the plugins, whether each one works, and where to put your own.
+    Example:  pd plugins
+
+pd plugin new <name> [folder]
+    Makes a new starter plugin for you to edit. It adds a test command
+    called "<name> hello". Use lowercase letters, numbers or _ (2 to 31,
+    starting with a letter).
+    Add "folder" to get a plugin split over several files.
+    Example:  pd plugin new mytool
+    Example:  pd plugin new bigtool folder
+
+pd plugin disable <name>
+    Turns a plugin off. Its commands disappear.
+    Example:  pd plugin disable intel
+
+pd plugin enable <name>
+    Turns it back on.
+    Example:  pd plugin enable intel
+
+pd reload
+    Loads plugins again. Use it after you edit one.
+    Example:  pd reload
+
+
+==============================================================================
+3.  cs  -  CONTROLLING KATHI
+==============================================================================
+
+cs home                    (also: cs clear)
+    Clears the screen and shows the welcome message again.
+    Example:  cs home
+
+cs close                   (also: cs exit, exit, quit)
+    Closes KATHI.
+    Example:  cs close
+
+cs passive [on|off]
+    Safety switch. When it is on, KATHI refuses the two commands that
+    contact a site directly (nt headers and nt tls). Without on or off, it
+    shows the current setting. KATHI remembers it.
+    Example:  cs passive on
+
+cs playbooks
+    Lists the playbooks. A playbook is a ready-made list of commands.
+    Example:  cs playbooks
+
+cs run <playbook> [arguments]
+    Runs a playbook. KATHI comes with three:
+        domain      looks up a website name     cs run domain example.com
+        ip          looks up an IP address      cs run ip 1.1.1.1
+        phishing    checks a saved email        cs run phishing mail.eml
+    To make your own, put a file called name.kathi in the /playbooks folder.
+    Write one command per line. {1} stands for the first thing you type
+    after the playbook name, {2} for the second.
+
+cs key set <service>
+    Saves an API key (a password for an online service). KATHI asks you to
+    paste it, and it stays hidden. Only "nt vt" needs one.
+    Example:  cs key set virustotal
+
+cs key list
+    Shows which services have a saved key. It never shows the key itself.
+    Example:  cs key list
+
+cs key remove <service>
+    Deletes a saved key.
+    Example:  cs key remove virustotal
+
+cs alias [name command...]
+    Makes your own shortcut. Typed alone, it lists your shortcuts.
+    Example:  cs alias dns nt dns        (now "dns" means "nt dns")
+
+cs unalias <name>
+    Removes a shortcut.
+    Example:  cs unalias dns
+
+cs theme [crow|christmas|matrix|ocean]
+    Changes the text colors. Without a name, shows the current theme.
+    Example:  cs theme matrix
+
+cs mascot [classic|christmas|snow]
+    Draws the KATHI crow. Without a name you get the Christmas one in
+    December and the classic one otherwise.
+    Example:  cs mascot snow
+
+cs snow
+    Snow falls around the crow for a few seconds. Ctrl+C stops it.
+    Example:  cs snow
+
+
+==============================================================================
+4.  ol  -  WEB LINKS
+==============================================================================
+These only print the address. They do not open your browser.
+
+ol open source
+    The address of KATHI's source code.
+    Example:  ol open source
+
+ol version                 (also: ol versions)
+    The address of the page with all releases.
+    Example:  ol version
+
+ol creator
+    The creator's YouTube channel.
+    Example:  ol creator
+
+
+==============================================================================
+5.  si  -  INFORMATION ABOUT YOUR SYSTEM
+==============================================================================
+
+si doctor
+    A health check. Looks at your setup, then sends one harmless test lookup
+    to each online service to see which ones work. [ONLINE]
+    Example:  si doctor
+
+si filesystem              (also: si file system)
+    Shows where your files are kept, how many there are and how big.
+    Example:  si filesystem
+
+si list available info     (also: si list)
+    Lists the lookups KATHI can do and whether they go online.
+    Example:  si list available info
+
+si system logs [lines]
+    Shows what you did recently. 20 lines unless you give a number.
+    Example:  si system logs 50
+
+si error logs [lines]
+    Shows recent errors. Useful when something does not work.
+    Example:  si error logs
+
+
+==============================================================================
+6.  fs  -  YOUR FILES
+==============================================================================
+KATHI has its own folder, called the workspace. These commands only work
+inside it, and "/" means the top of it. To work on a file from somewhere else
+on your computer, copy it in with "fs import" first.
+
+fs ls [folder]
+    Lists what is in a folder.
+    Example:  fs ls
+
+fs tree [folder]
+    Lists a folder and everything inside its subfolders.
+    Example:  fs tree /
+
+fs pwd
+    Shows which folder you are in.
+    Example:  fs pwd
+
+fs cd [folder]
+    Moves to another folder. "fs cd .." goes up one. "fs cd" goes to the top.
+    Example:  fs cd /playbooks
+
+fs cat <file>
+    Shows the text in a file.
+    Example:  fs cat notes.txt      (make it first with "fs write", below)
+
+fs write <file> <text>
+    Makes a file containing your text. REPLACES the file if it exists.
+    Example:  fs write notes.txt first line
+
+fs append <file> <text>
+    Adds a line to the end of a file.
+    Example:  fs append notes.txt second line
+
+fs mkdir <folder>
+    Makes a new folder.
+    Example:  fs mkdir evidence
+
+fs mv <from> <to>
+    Moves or renames a file or folder.
+    Example:  fs mv notes.txt evidence
+
+fs rm <path> [-r]
+    Deletes a file or empty folder. Add -r to delete a folder and everything
+    in it. THERE IS NO UNDO.
+    Example:  fs rm evidence -r
+
+fs import <file on this computer> [new name]
+    Copies a file into the workspace. It never overwrites anything.
+    Example:  fs import C:\Users\you\Downloads\mail.eml
+    On Linux: fs import ~/Downloads/mail.eml
+
+fs where [path]
+    Shows the real location of a file or folder on your computer.
+    Example:  fs where
+
+
+==============================================================================
+7.  case  -  INVESTIGATIONS
+==============================================================================
+A case is a folder for one investigation. While a case is open, the results
+of commands marked [SAVED] are added to it with the date and time.
+
+case new <name>
+    Starts a case and opens it. Use letters, numbers, - and _ (up to 40).
+    Example:  case new phishing1
+
+case open <name>
+    Goes back to an earlier case.
+    Example:  case open phishing1
+
+case list
+    Lists your cases. A * marks the open one.
+    Example:  case list
+
+case note <text>
+    Adds your own note, with the date and time.
+    Example:  case note the sender address looks fake
+
+case report
+    Puts your notes and results into report.md and report.html (open the
+    second in a web browser). It also records a fingerprint of every file
+    and shows a "seal". Write the seal down somewhere else.
+    Example:  case report
+
+case verify
+    Checks whether any file changed since the last report, and shows the seal
+    so you can compare it with the one you wrote down.
+    Example:  case verify
+
+case export
+    Packs the whole case into a zip file in the /exports folder.
+    Example:  case export
+
+case find <text>
+    Searches all your cases for a word or phrase.
+    Example:  case find fake
+
+case close
+    Closes the case. Results are no longer saved to it.
+    Example:  case close
+
+
+==============================================================================
+8.  nt  -  LOOKING THINGS UP ONLINE
+==============================================================================
+
+nt dns <domain> [type]                                        [ONLINE] [SAVED]
+    Shows a website name's DNS records: where it points and who handles its
+    mail. Without a type, it also says whether the domain has protection
+    against fake email (SPF and DMARC).
+    Types: A, AAAA, CNAME, MX, NS, TXT, SOA, CAA.
+    Example:  nt dns example.com
+    Example:  nt dns example.com MX
+
+nt rdap <domain or ip>     (also: nt whois)                   [ONLINE] [SAVED]
+    For a domain: the company it was registered through, and when it was
+    created and expires. For an IP address: who owns that network.
+    Example:  nt rdap example.com
+
+nt certs <domain>                                             [ONLINE] [SAVED]
+    Finds subdomains (like mail.example.com) in public records of website
+    certificates.
+    Example:  nt certs example.com
+
+nt ports <ip or domain>                                       [ONLINE] [SAVED]
+    Asks Shodan which ports are open on a server and which security holes it
+    might have. The data is updated weekly. Non-commercial use only.
+    Example:  nt ports 1.1.1.1
+
+nt wayback <domain or url>                                    [ONLINE] [SAVED]
+    Shows when a site was first saved by the Internet Archive, with links to
+    old copies, one for each year.
+    Example:  nt wayback example.com
+
+nt vt <file, hash, domain or ip>                              [ONLINE] [SAVED]
+    Asks VirusTotal whether something is known to be harmful. Needs a free
+    key (see "cs key set"). For a file, only its fingerprint is sent, never
+    the file. Free keys allow 4 lookups a minute, non-commercial use only.
+    Example:  nt vt example.com
+
+nt headers <url>                                       [CONTACTS SITE] [SAVED]
+    Shows what a web server sends back, and which common security settings
+    are missing.
+    Example:  nt headers example.com
+
+nt tls <host> [port]                                   [CONTACTS SITE] [SAVED]
+    Checks a site's HTTPS certificate: who it was issued to, by whom, when
+    it expires, and whether it is valid. The port is 443 unless you say.
+    Example:  nt tls example.com
+
+
+==============================================================================
+9.  tk  -  TOOLS THAT WORK OFFLINE
+==============================================================================
+
+tk email <file.eml>                                                    [SAVED]
+    Checks a saved email for signs of a scam: fake sender, failed checks,
+    misleading links and risky attachments. Save the email as .eml and copy
+    it in with "fs import" first. Outlook .msg files do not work.
+    Example:  tk email mail.eml
+
+tk url <link>                                                          [SAVED]
+    Looks for tricks in a link WITHOUT opening it.
+    Example:  tk url http://paypal.com@203.0.113.5/login
+
+tk iocs <file or text>                                                 [SAVED]
+    Pulls out the useful clues from a file or some text: links, email
+    addresses, IP addresses, domains and file fingerprints (hashes).
+    Example:  tk iocs mail.eml
+
+tk hash <file>                                                         [SAVED]
+    Shows a file's fingerprints (MD5, SHA-1, SHA-256). If two files have the
+    same SHA-256, they are identical.
+    Example:  tk hash mail.eml
+
+tk meta <file>                                                         [SAVED]
+    Shows what a file really is (whatever its name says), its size and when
+    it was last changed.
+    Example:  tk meta mail.eml
+
+tk defang <text>
+    Makes links unclickable, so you can share them safely.
+    Example:  tk defang http://bad-site.example
+
+tk refang <text>
+    Turns an unclickable link back into a normal one.
+    Example:  tk refang hxxp[:]//bad-site[.]example
+
+tk encode <b64|hex|url> <text>
+    Converts text into base64, hex or web-address form.
+    Example:  tk encode b64 hello
+
+tk decode <b64|hex|url> <text>
+    Converts it back.
+    Example:  tk decode b64 aGVsbG8=
+
+
+==============================================================================
+Online results come from other people's services and can be wrong or out of
+date. Only investigate things you are allowed to.
+==============================================================================
