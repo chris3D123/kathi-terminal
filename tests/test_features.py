@@ -1,4 +1,4 @@
-"""Tests for the 2.1 features."""
+"""Tests for the 0.9 features."""
 import json
 import os
 import random
