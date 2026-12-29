@@ -81,7 +81,7 @@ Run them all with `python -m unittest discover tests`. No internet is needed.
 |---|---|
 | `tests/support.py` | Not a test: a fake internet and a throwaway terminal that the tests share. |
 | `tests/test_kathi.py` | The basics: your original commands, the sandbox, plugins, lookups, mascot and network code. |
-| `tests/test_features.py` | The 2.1 features, plus a check that every file is listed here. |
+| `tests/test_features.py` | The 0.9 features, plus a check that every file is listed here. |
 
 ## Files KATHI creates while you use it
 
